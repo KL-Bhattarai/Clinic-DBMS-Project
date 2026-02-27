@@ -1,0 +1,11 @@
+BEGIN TRANSACTION;
+
+UPDATE Bill
+SET payment_status = 'Paid'
+WHERE bill_id = 2;
+
+SELECT * FROM Bill WHERE bill_id = 2;
+
+ROLLBACK;
+
+SELECT * FROM Bill WHERE bill_id = 2;

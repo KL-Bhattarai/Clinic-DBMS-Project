@@ -1,0 +1,34 @@
+INSERT INTO Department VALUES
+(1,'Cardiology'),
+(2,'Orthopedics'),
+(3,'Neurology'),
+(4,'Pediatrics'),
+(5,'General');
+
+INSERT INTO Patient VALUES
+(1,'Ram Sharma',30,'Male','9800000001'),
+(2,'Sita Rai',25,'Female','9800000002'),
+(3,'Hari Thapa',40,'Male','9800000003'),
+(4,'Gita Lama',35,'Female','9800000004'),
+(5,'Sunil Karki',28,'Male','9800000005');
+
+INSERT INTO Doctor VALUES
+(1,'Dr. A','Heart Specialist',1),
+(2,'Dr. B','Bone Specialist',2),
+(3,'Dr. C','Brain Specialist',3),
+(4,'Dr. D','Child Specialist',4),
+(5,'Dr. E','General Physician',5);
+
+INSERT INTO Appointment VALUES
+(1,1,1,'2026-03-01','Completed'),
+(2,2,2,'2026-03-02','Pending'),
+(3,3,3,'2026-03-02','Completed'),
+(4,4,4,'2026-03-03','Pending'),
+(5,5,5,'2026-03-03','Completed');
+
+INSERT INTO Bill VALUES
+(1,1,1500,'Paid'),
+(2,2,2000,'Unpaid'),
+(3,3,1800,'Paid'),
+(4,4,1200,'Unpaid'),
+(5,5,1000,'Paid');

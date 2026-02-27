@@ -1,0 +1,41 @@
+-- INNER JOIN
+SELECT P.name AS PatientName, D.name AS DoctorName, A.appointment_date
+FROM Appointment A
+INNER JOIN Patient P ON A.patient_id = P.patient_id
+INNER JOIN Doctor D ON A.doctor_id = D.doctor_id;
+
+-- LEFT JOIN
+SELECT P.name AS PatientName, A.appointment_date
+FROM Patient P
+LEFT JOIN Appointment A ON P.patient_id = A.patient_id;
+
+-- COUNT + GROUP BY
+SELECT status, COUNT(*) AS total_appointments
+FROM Appointment
+GROUP BY status;
+
+-- AVG
+SELECT AVG(amount) AS average_bill
+FROM Bill;
+
+
+SELECT name
+FROM Patient
+WHERE patient_id IN (
+    SELECT patient_id
+    FROM Appointment
+    WHERE appointment_id IN (
+        SELECT appointment_id
+        FROM Bill
+        WHERE amount > (SELECT AVG(amount) FROM Bill)
+    )
+);
+
+CREATE OR ALTER VIEW PaidBills AS
+SELECT B.bill_id, P.name AS PatientName, B.amount
+FROM Bill B
+JOIN Appointment A ON B.appointment_id = A.appointment_id
+JOIN Patient P ON A.patient_id = P.patient_id
+WHERE B.payment_status = 'Paid';
+
+SELECT * FROM PaidBills;
